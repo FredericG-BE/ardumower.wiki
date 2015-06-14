@@ -12,16 +12,20 @@ On by board (I don't use the official PCB (yet)), adding a jumper to pull GPIO0 
 By adding a LED, it is easy to see the state of the ESP8266 firmware: connecting to the WIFI Access Point, Connected, PFOD connected, ...  Also here perhaps a led and resistor could be added directly to the ESP8266 PCB. Observe that the GIO bins can only source 12mA. I used a 220 Ohm resistor, which will result in about 6 mA. 
 
 
-# Step 2: Optional: Build ESP8266 Firmware (ESP8266SerialWifiBridge)
+# Step 2: Get ESP8266 branch on FredericG/ardumower
+[https://github.com/FredericG-BE/ardumower/tree/esp8266_2](https://github.com/FredericG-BE/ardumower/tree/esp8266_2)
+
+
+# Step 3: Optional: Build ESP8266 Firmware (ESP8266SerialWifiBridge)
 You can modify/build the new ESP8266 Firmware by following the steps described here [ESP8266/Arduino Project](https://github.com/esp8266/Arduino). However, for convenience, the latest compiled version of the firmware is available in ESP8266/ESP8266SerialWifiBridge/bin
 
 
-# Step 3: Flash ESP8266 Firmware
+# Step 4: Flash ESP8266 Firmware
 
 ## Step 3a: Load the passthroughTool on the Arduino
 With the regular Arduino IDE, flash the ESP8266/passthroughTool/passthroughTool.ino in the Arduino. This simple code will forward all data received on its Console to the ESP8266 and the other way around. In this way your PC is virtually connected to the ESP8266 through the Arduino. This simple approach however does not seem to work will all ESP8266 flash tools, I don't know why yet. (For example, flashing with the Adruino/ESP8266 environment as mentioned above does not work through the passthrough)
 
-## Step 3b: Flash the EPS8266 firmware
+## Step 4b: Flash the EPS8266 firmware
 There seems to be a bunch of different tools to flash the ESP8266. I had success with this old XTCON tool: [ESP Flasher tool](https://developer.mbed.org/media/uploads/sschocke/esp_flasher.zip). Not the most fancy, but it seems to work with the passthrough approach. In the future we might find something more fancy that also works also on other platforms.
 Install the jumper to pull down GPIO0 and cycle the power. The EPS8266 bootloader should now be active. 
 Start the XTCOM_UTIL.exe. Tools>ConfigDevice allows to select your COM port (below COM6 :( ) and select 115200 baud. Press "Open" and "Connect". 
@@ -34,7 +38,7 @@ Close the flash tool, cycle the power again, start the tool again, connect again
 
 After both files are flashed, the bootloader should have started the new firmware and the LED on GIO2 (if you installed one) should blink fast. This means that the new firmware is running and that it is waiting to be configured :)
 
-## Step 3c: Optional: check the new Firmware works fine and connects to your wifi
+## Step 4c: Optional: check the new Firmware works fine and connects to your wifi
 With the passthrough-code still running on your Arduino, open the serial monitor @115200 baud.
 The ESP8266SerialWifiBridge is waiting for its configuration-string (indicated by fast (5Hz) blinking LED). In the serial console we can now enter the configuration string. Later this string will be sent to the ESP8266SerialWifiBridge by the Ardumower code.
 When we just send an empty message, the ESP8266SerialWifiBridge should complain that it expects something starting with "config:"
@@ -76,15 +80,12 @@ You can seen pfod connected, sent "{.}" and disconnected as it did not get any r
 While a client is connected, the LED is solid with short interruptions.
 
 
-# Step 4: Load Ardumower code that supports the ESP8266
-take this code: 
-[https://github.com/FredericG-BE/ardumower/tree/esp8266_2/ardumower](https://github.com/FredericG-BE/ardumower/tree/esp8266_2/ardumower)
-
-# Step 5: Configure Ardumower for your ESP8266
+# Step 5: Load Ardumower code that supports the ESP8266
+Flash the ardumower/ardumower.ino in the Arduino
 
 
-# Step 6: Have Fun 
-Enjoy!
+# Step 6: Configure Ardumower for your ESP8266
+
 
 # The ESP8266SerialWifiBridge config string explained
 The format is this:
