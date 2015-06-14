@@ -73,6 +73,8 @@ Once connected, the ESP8266SerialWifiBridge will accept a TCP connection on port
 ```
 You can seen pfod connected, sent "{.}" and disconnected as it did not get any reply. If you are quick enough you can reply by typing something like "{.Hello}" PFOD will be happy and display "Hello" :)
 
+While a client is connected, the LED is solid with short interruptions.
+
 
 # Step 4: Load Ardumower code that supports the ESP8266
 take this code: 
