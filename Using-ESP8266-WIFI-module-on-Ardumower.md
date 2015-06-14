@@ -38,14 +38,16 @@ After both files are flashed, the bootloader should have started the new firmwar
 With the passthrough-code still running on your Arduino, open the serial monitor @115200 baud.
 The ESP8266SerialWifiBridge is waiting for its configuration-string (indicated by fast (5Hz) blinking LED). In the serial console we can now enter the configuration string. Later this string will be sent to the ESP8266SerialWifiBridge by the Ardumower code.
 When we just send an empty message, the ESP8266SerialWifiBridge should complain that it expects something starting with "config:"
-`[WSB] ERR: Expected "config:..."`
+
+```[WSB] ERR: Expected "config:..."```
 
 In the example below I sent: "config:wifi3,wifi3password,,," 
-`
+
+```
 [WSB] OK
 [WSB] Configuration parameters:
 [WSB]    SSID = "wifi3"
-[WSB]    Password = "idefix512"
+[WSB]    Password = "wifi3password"
 [WSB]    IPAddress = ""
 [WSB]    Gateway = ""
 [WSB]    Subnet = ""
@@ -58,7 +60,33 @@ In the example below I sent: "config:wifi3,wifi3password,,,"
 [WSB] Connecting ...6
 [WSB] Connecting ...7
 [WSB] CONNECTED!  IP address: 192.168.0.122
-` 
+``` 
+
+While connecting the LED blinks slowly; once connected to the AccessPoint the LED will be solid.
+Once connected, the ESP8266SerialWifiBridge will accept a TCP connection on port 8080 and forward that to the serial port. Let's try to connect with PFOD...
+
+```
+[WSB] Client Connected
+{.}
+[WSB] Client Disconnected
+```
+You can seen pfod connected, sent "{.}" and disconnected as it did not get any reply. If you are quick enough you can reply by typing something like "{.Hello}" PFOD will be happy and display "Hello" :)
+
+# The ESP8266SerialWifiBridge config string explained
+The format is this:
+
+```config:SSID,password,localIP,gateway,mask```
+
+SSID: The name of the WIFI Access Point to connect to
+password: The password for connecting the the WIFI Access Point
+
+The last 3 parameters can be empty, in which case the Adrumower will receive an IP address via DHCP. A DHCP address is annoying as it might vary over time. One option is to configure your Access Point to recognize the Adrumower (via its MAC address) and configure a fixed IP address to it. Only more advances Access Points allow to do this. Another option is to provide the localIP, gateway and mask options. For example:
+
+```
+config:wifi3,wifi3password,192.168.0.10,192.168.0.1,255.255.255.0
+```
+
+
 
 
 
