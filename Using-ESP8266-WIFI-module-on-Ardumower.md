@@ -41,6 +41,7 @@ When we just send an empty message, the ESP8266SerialWifiBridge should complain 
 
 ```[WSB] ERR: Expected "config:..."```
 
+The format of the config string is explained [below](https://github.com/FredericG-BE/ardumower/wiki/Using-ESP8266-WIFI-module-on-Ardumower#the-esp8266serialwifibridge-config-string-explained)
 In the example below I sent: "config:wifi3,wifi3password,,," 
 
 ```
@@ -72,12 +73,26 @@ Once connected, the ESP8266SerialWifiBridge will accept a TCP connection on port
 ```
 You can seen pfod connected, sent "{.}" and disconnected as it did not get any reply. If you are quick enough you can reply by typing something like "{.Hello}" PFOD will be happy and display "Hello" :)
 
+
+# Step 4: Load Ardumower code that supports the ESP8266
+take this code: 
+[https://github.com/FredericG-BE/ardumower/tree/esp8266_2/ardumower](https://github.com/FredericG-BE/ardumower/tree/esp8266_2/ardumower)
+
+# Step 5: Configure Ardumower for your ESP8266
+
+
+# Step 6: Have Fun 
+Enjoy!
+
 # The ESP8266SerialWifiBridge config string explained
 The format is this:
 
-```config:SSID,password,localIP,gateway,mask```
+```
+config:SSID,password,localIP,gateway,mask
+```
 
-SSID: The name of the WIFI Access Point to connect to
+SSID: The name of the WIFI Access Point to connect to.
+
 password: The password for connecting the the WIFI Access Point
 
 The last 3 parameters can be empty, in which case the Adrumower will receive an IP address via DHCP. A DHCP address is annoying as it might vary over time. One option is to configure your Access Point to recognize the Adrumower (via its MAC address) and configure a fixed IP address to it. Only more advances Access Points allow to do this. Another option is to provide the localIP, gateway and mask options. For example:
@@ -85,12 +100,3 @@ The last 3 parameters can be empty, in which case the Adrumower will receive an 
 ```
 config:wifi3,wifi3password,192.168.0.10,192.168.0.1,255.255.255.0
 ```
-
-
-
-
-
-
-
-
-
