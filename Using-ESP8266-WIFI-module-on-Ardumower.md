@@ -83,8 +83,74 @@ While a client is connected, the LED is solid with short interruptions.
 # Step 5: Load Ardumower code that supports the ESP8266
 Flash the ardumower/ardumower.ino in the Arduino
 
+Take care:
+* The configured console baudrate is 115200 bps
+* I commented out ```imu.init(pinBuzzer)``` because I don't have an IMU and the init-function seems to freeze
+* Bluetooth should still work but I did not test that
+
 
 # Step 6: Configure Ardumower for your ESP8266
+In the console, the 2 menu items that where consecrated are now hidden under a "communications menu"
+
+```
+ MAIN MENU:
+1=test motors
+2=test odometry
+3=communications menu   <=============
+5=calibrate IMU acc next side
+6=calibrate IMU com start/stop
+7=delete IMU calib
+8=ADC calib (perimeter sender, charger must be off)
+9=save user settings
+l=load factory settings
+x=read settings
+e=delete all errors
+0=exit
+```
+
+This communications menu has 2 faces, depending is WIFI or Bluetooth is in use. Each time there is an option to change the communication method. By default bluetooth is enabled and you will get the Bluetooth menu:
+
+```
+COMMUNICATIONS MENU Bluetooth:
+ 1=Select other communication method
+ 2=setup BT module config (quick baudscan/recommended)
+ 3=setup BT module config (extensive baudscan)
+ 0=Main Menu
+```
+
+Select '1':
+
+```
+Select communication method
+ 1=Bluetooth
+ 2=Wifi
+```
+
+Select '2'. When the communications menu is now selected one gets the WIFI communications menu:
+
+```
+COMMUNICATIONS MENU WIFI:
+ Current Config: ""
+ 1=Select other communication method
+ 2=configure
+ 3=passthrough
+ 0=Main Menu
+```
+
+The configuration is currently empty. Select '2' and enter the configuration string
+
+```
+COMMUNICATIONS MENU WIFI:
+ Current Config: "config:wifi3,wifi3password,192.168.0.10,192.168.0.1,255.255.255.0"
+ 1=Select other communication method
+ 2=configure
+ 3=passthrough
+ 0=Main Menu
+```
+
+Save the user settings and restart the board. At startup the Adrduino will send the configuration string to the WIFI module (fast LED flashes stop) and the WIFI module should connect (slow LED flashes) to the configured Access Point. Once connected, which typically only takes a few seconds, the LED should go solid.
+
+Now you can connect via pfod. Once pfod has establish a TCP connection the LED is solid with short interruptions. 
 
 
 # The ESP8266SerialWifiBridge config string explained
