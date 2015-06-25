@@ -19,7 +19,7 @@ By adding a LED, it is easy to see the state of the ESP8266 firmware: connecting
 # Step 3: Optional: Build ESP8266 Firmware (ESP8266SerialWifiBridge)
 For convenience, the latest compiled version of the firmware is available in ESP8266/ESP8266SerialWifiBridge/bin
 However, if you like, you can modify/build the new ESP8266 Firmware by following the steps described here [ESP8266/Arduino Project](https://github.com/esp8266/Arduino) and compile the ESP8266/ESP8266SerialWifiBridge/ESP8266SerialWifiBridge.ino. 
-**In addition, the size of the the UART RX buffer needs to be increased. **For this, the installed libraries need to be modified. Modify "#define SERIAL_RX_BUFFER_SIZE 256" to "#define SERIAL_RX_BUFFER_SIZE 1024" in the HardwareSerial.h file. On my system this file was installed C:\Users\fgoddeeris\AppData\Roaming\Arduino15\packages\esp8266\hardware\esp8266\1.6.4-673-g8cd3697\cores\esp8266
+**In addition, the size of the the UART RX buffer needs to be increased.** For this, the installed libraries need to be modified. Modify "#define SERIAL_RX_BUFFER_SIZE 256" to "#define SERIAL_RX_BUFFER_SIZE 1024" in the HardwareSerial.h file. On my system this file was installed C:\Users\fgoddeeris\AppData\Roaming\Arduino15\packages\esp8266\hardware\esp8266\1.6.4-673-g8cd3697\cores\esp8266
 
 
 # Step 4: Flash ESP8266 Firmware
