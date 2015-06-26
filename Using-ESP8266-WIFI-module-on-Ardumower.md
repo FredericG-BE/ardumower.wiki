@@ -13,7 +13,7 @@ By adding a LED, it is easy to see the state of the ESP8266 firmware: connecting
 
 
 # Step 2: Get ESP8266 branch on FredericG/ardumower
-[https://github.com/FredericG-BE/ardumower/tree/esp8266_2](https://github.com/FredericG-BE/ardumower/tree/esp8266_2)
+[https://github.com/FredericG-BE/ardumower/tree/esp8266](https://github.com/FredericG-BE/ardumower/tree/esp8266_2)
 
 
 # Step 3: Optional: Build ESP8266 Firmware (ESP8266SerialWifiBridge)
