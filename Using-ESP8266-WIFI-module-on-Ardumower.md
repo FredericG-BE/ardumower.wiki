@@ -31,10 +31,10 @@ With the regular Arduino IDE, flash the ESP8266/passthroughTool/passthroughTool.
 There seems to be a bunch of different tools to flash the ESP8266. I had success with this old XTCON tool: [ESP Flasher tool](https://developer.mbed.org/media/uploads/sschocke/esp_flasher.zip). Not the most fancy, but it seems to work with the passthrough approach. In the future we might find something more fancy that also works also on other platforms.
 Install the jumper to pull down GPIO0 and cycle the power. The EPS8266 bootloader should now be active. 
 Start the XTCOM_UTIL.exe. Select Tools>ConfigDevice and select your COM port (below COM6 :( ) and select 115200 baud. Press "Open" and "Connect". 
-![Connected](https://github.com/FredericG-BE/ardumower/blob/esp8266_2/ESP8266/doc/XTCOM_connected.jpg)
+![Connected](https://github.com/FredericG-BE/ardumower/blob/esp8266/ESP8266/doc/XTCOM_connected.jpg)
 
 Now, select API TEST > Flash Image Download. As image path, select ESP8266SerialWifiBridge.cpp_00000.bin and press "Download".
-![Connected](https://github.com/FredericG-BE/ardumower/blob/esp8266_2/ESP8266/doc/XTCOM_flash.jpg)
+![Connected](https://github.com/FredericG-BE/ardumower/blob/esp8266/ESP8266/doc/XTCOM_flash.jpg)
 
 Close the flash tool, cycle the power again, start the tool again, connect again and this time flash ESP8266SerialWifiBridge.cpp_10000.bin and change the "Program Address Offset" to 0x10000.
 
