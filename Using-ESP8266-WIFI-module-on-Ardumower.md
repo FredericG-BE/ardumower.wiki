@@ -2,7 +2,7 @@
 
 # Step 1: Required Hardware Changes
 
-![HW Changes](https://github.com/FredericG-BE/ardumower/blob/esp8266_2/ESP8266/doc/HWChanges.jpg)
+![HW Changes](https://github.com/FredericG-BE/ardumower/blob/esp8266/ESP8266/doc/HWChanges.jpg)
 
 ## Step 1a: Mandatory change: Ability to pull GPIO0 Low 
 On order to update the ESP8266 firmware, the device needs to be kept in its bootloader. By holding GIO0 low when the device is powered, the bootloader will not start any firmware from flash and wait for new firmware to be flashed.
